@@ -4,13 +4,13 @@
 
 Summary:	Simple DirectMedia Layer 3 - image
 Name:		SDL3_image
-Version:	3.4.4
+Version:	3.4.10
 Release:	1
 License:	Zlib
 Group:		System/Libraries
 Url:		https://www.libsdl.org/projects/SDL_image/index.html
-Source0:	https://github.com/libsdl-org/SDL_image/releases/download/release-%{version}/SDL3_image-%{version}.tar.gz
-BuildRequires:  cmake
+Source0:	https://github.com/libsdl-org/SDL_image/releases/download/release-%{version}/%{name}-%{version}.tar.gz
+BuildRequires:	cmake
 BuildRequires:	make
 BuildRequires:	pkgconfig(libavif)
 BuildRequires:	pkgconfig(libjxl)
@@ -21,7 +21,7 @@ BuildRequires:	pkgconfig(libwebp)
 BuildRequires:	pkgconfig(sdl3)
 
 %description
-This is a simple library to load images of various formats as SDL2 surfaces.
+This is a simple library to load images of various formats as SDL surfaces.
 This library currently supports BMP, PPM, PCX, GIF, JPEG, and PNG formats.
 
 #----------------------------------------------------------------------------
@@ -63,8 +63,10 @@ applications which will use %{name}.
 
 %prep
 %autosetup -p1
+
 rm -rf external/
 touch NEWS README AUTHORS ChangeLog
+
 
 %build
 	
